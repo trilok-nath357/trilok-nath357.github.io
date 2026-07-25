@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilokanadh Burra — Cloud DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1720;
+    --surface:#141F2A;
+    --surface-raised:#182430;
+    --border:#243040;
+    --text:#E7EDF3;
+    --text-muted:#8B9AAB;
+    --text-dim:#5C6B7A;
+    --teal:#2DD4BF;
+    --teal-dim:rgba(45,212,191,0.12);
+    --amber:#F5A524;
+    --amber-dim:rgba(245,165,36,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  /* ---- status bar ---- */
+  .statusbar{
+    border-bottom:1px solid var(--border);
+    background:var(--surface);
+    position:sticky; top:0; z-index:10;
+  }
+  .statusbar-inner{
+    display:flex; align-items:center; gap:18px;
+    padding:10px 28px;
+    max-width:920px; margin:0 auto;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-muted);
+    flex-wrap:wrap;
+  }
+  .pulse-dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(45,212,191,0.6);
+    animation:pulse 2s infinite;
+    flex-shrink:0;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(45,212,191,0.5);}
+    70%{ box-shadow:0 0 0 7px rgba(45,212,191,0);}
+    100%{ box-shadow:0 0 0 0 rgba(45,212,191,0);}
+  }
+  .statusbar-item{display:flex; align-items:center; gap:7px; white-space:nowrap;}
+  .statusbar-item b{color:var(--teal); font-weight:600;}
+  .statusbar-sep{color:var(--border); display:none;}
+  @media(min-width:640px){ .statusbar-sep{display:inline;} }
+
+  /* ---- hero ---- */
+  .hero{padding:64px 0 48px; border-bottom:1px solid var(--border);}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--teal);}
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:14px;
+  }
+  .role-line{
+    font-size:17px; color:var(--text-muted); font-weight:500;
+    margin-bottom:26px; max-width:620px;
+  }
+  .contact-row{
+    display:flex; flex-wrap:wrap; gap:8px 10px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--text-muted);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:6px 12px;
+    border-radius:5px;
+  }
+  a.chip{transition:color 0.15s, border-color 0.15s;}
+  a.chip:hover, a.chip:focus-visible{color:var(--teal); border-color:var(--teal);}
+
+  /* ---- section shell ---- */
+  section{padding:52px 0; border-bottom:1px solid var(--border);}
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:28px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--text-dim);
+  }
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px; font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---- summary ---- */
+  .summary-text{
+    font-size:16px; color:var(--text-muted); max-width:680px;
+  }
+  .summary-text strong{color:var(--text); font-weight:600;}
+
+  /* ---- metrics strip ---- */
+  .metrics{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:1px; background:var(--border);
+    border:1px solid var(--border); border-radius:8px; overflow:hidden;
+    margin-top:28px;
+  }
+  .metric{
+    background:var(--surface); padding:20px 18px;
+  }
+  .metric-value{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:26px; font-weight:600; color:var(--teal);
+    margin-bottom:4px;
+  }
+  .metric-label{
+    font-size:12px; color:var(--text-muted);
+  }
+
+  /* ---- skills / service catalog ---- */
+  .skill-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:14px;
+  }
+  .skill-card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:18px 20px;
+  }
+  .skill-card-head{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:9px;
+  }
+  .skill-card-body{font-size:13.5px; color:var(--text-muted); line-height:1.55;}
+
+  /* ---- experience / deployment log ---- */
+  .log{position:relative; padding-left:26px;}
+  .log::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px; background:var(--border);
+  }
+  .log-entry{position:relative; padding-bottom:26px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-dot{
+    position:absolute; left:-26px; top:5px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .log-role{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px;}
+  .log-meta{
+    font-family:'IBM Plex Mono',monospace; font-size:12px;
+    color:var(--text-dim); margin:4px 0 14px;
+  }
+  .log-list{list-style:none;}
+  .log-list li{
+    font-size:14.5px; color:var(--text-muted);
+    padding-left:18px; position:relative; margin-bottom:10px;
+  }
+  .log-list li::before{
+    content:'>'; position:absolute; left:0; color:var(--teal);
+    font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+  .log-list li b{color:var(--text); font-weight:600;}
+
+  /* ---- projects ---- */
+  .project-card{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:22px 24px; margin-bottom:16px;
+  }
+  .project-card:last-child{margin-bottom:0;}
+  .project-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px;
+    margin-bottom:12px; display:flex; align-items:center; gap:9px;
+  }
+  .project-title::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--teal); flex-shrink:0;
+  }
+  .project-card ul{list-style:none;}
+  .project-card li{
+    font-size:14px; color:var(--text-muted);
+    padding-left:16px; position:relative; margin-bottom:8px;
+  }
+  .project-card li::before{
+    content:'–'; position:absolute; left:0; color:var(--text-dim);
+  }
+
+  /* ---- certifications ---- */
+  .cert-grid{display:flex; flex-wrap:wrap; gap:10px;}
+  .cert-badge{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    background:var(--teal-dim); border:1px solid rgba(45,212,191,0.3);
+    color:var(--teal); padding:8px 14px; border-radius:6px;
+  }
+
+  /* ---- education + languages ---- */
+  .two-col{display:grid; grid-template-columns:1fr; gap:32px;}
+  @media(min-width:640px){ .two-col{grid-template-columns:1fr 1fr;} }
+  .edu-title{font-weight:600; font-size:15px; margin-bottom:4px;}
+  .edu-sub{font-size:13.5px; color:var(--text-muted);}
+  .lang-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;}
+
+  /* ---- footer ---- */
+  footer{padding:40px 0 60px; text-align:center;}
+  footer p{font-size:13px; color:var(--text-dim); font-family:'IBM Plex Mono',monospace;}
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse-dot{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="statusbar-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="statusbar-item mono"><b>OPERATIONAL</b></span>
+      <span class="statusbar-sep">·</span>
+      <span class="statusbar-item">uptime <b>99.7%</b></span>
+      <span class="statusbar-sep">·</span>
+      <span class="statusbar-item">mttr <b>−50%</b></span>
+      <span class="statusbar-sep">·</span>
+      <span class="statusbar-item">nodes monitored <b>100+</b></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section class="hero" style="border-bottom:none;">
+      <div class="eyebrow">whoami</div>
+      <h1>Trilokanadh Burra</h1>
+      <p class="role-line">Cloud DevOps Engineer — AIOps, AWS, Terraform, Kubernetes, CI/CD &amp; Observability</p>
+      <div class="contact-row">
+        <span class="chip">Hyderabad, India</span>
+        <span class="chip">+91 91822 44380</span>
+        <span class="chip">trilokanadhburra357@gmail.com</span>
+        <a class="chip" href="https://www.linkedin.com/in/trilokanadh-burra-00a548214/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">LinkedIn</a>
+        <a class="chip" href="https://github.com/trilok-nath357" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub</a>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="section-head">
+        <span class="section-num mono">01</span>
+        <h2>Summary</h2>
+      </div>
+      <p class="summary-text">
+        Cloud DevOps Engineer specializing in <strong>AWS infrastructure automation</strong> and
+        <strong>AIOps-driven observability</strong> — building Terraform/Ansible IaC, CI/CD pipelines, and
+        Kubernetes migrations that cut incident MTTR by over 50% and reduced legacy system overhead by 90%.
+        Azure AI Engineer Associate certified, with hands-on ELK Stack observability experience supporting
+        reliable, scalable production systems.
+      </p>
+      <div class="metrics">
+        <div class="metric"><div class="metric-value">3+</div><div class="metric-label">years in Cloud DevOps</div></div>
+        <div class="metric"><div class="metric-value">100+</div><div class="metric-label">nodes monitored</div></div>
+        <div class="metric"><div class="metric-value">99.7%</div><div class="metric-label">production uptime SLA</div></div>
+        <div class="metric"><div class="metric-value">180-200</div><div class="metric-label">accounts migrated, zero disruption</div></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <span class="section-num mono">02</span>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <div class="skill-card-head">Cloud Platforms</div>
+          <div class="skill-card-body">AWS (EC2, EKS, ECS, Lambda, S3, IAM, VPC, CloudWatch), Microsoft Azure</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">Infrastructure as Code &amp; Automation</div>
+          <div class="skill-card-body">Terraform, AWS CloudFormation, Ansible, Bash scripting, AWS User Data automation</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">CI/CD &amp; Containers</div>
+          <div class="skill-card-body">Jenkins, GitHub Actions, GitLab CI, Docker, Kubernetes (K8s) migration &amp; orchestration</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">Observability &amp; Monitoring</div>
+          <div class="skill-card-body">ELK Stack (Elasticsearch, Logstash, Kibana), AWS X-Ray, custom index templates, log/metric/trace pipelines, dashboarding</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">Programming Languages</div>
+          <div class="skill-card-body">Go (Golang), Python, Java, C, Bash</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">Version Control &amp; Collaboration</div>
+          <div class="skill-card-body">Git, GitHub — branching, pull requests, code reviews</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">Systems &amp; Databases</div>
+          <div class="skill-card-body">Linux (RHEL/Ubuntu), Unix, Solaris, Windows Server, Azure PostgreSQL, MSSQL, Oracle</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">Security</div>
+          <div class="skill-card-body">IAM security, Security Groups, VPC network isolation, perimeter hardening, HashiCorp Vault</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">SRE Practices</div>
+          <div class="skill-card-body">Operated within team-defined SLOs and error budgets; incident response aligned to reliability targets</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-head">AIOps &amp; AI/ML Foundations</div>
+          <div class="skill-card-body">Azure AI Engineer Associate (AI-102); AI-assisted monitoring concepts for anomaly detection; GitHub Copilot for AI-assisted development</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <span class="section-num mono">03</span>
+        <h2>Experience</h2>
+      </div>
+      <div class="log">
+        <div class="log-entry">
+          <span class="log-dot" aria-hidden="true"></span>
+          <div class="log-role">Associate Software Engineer <span style="color:var(--text-muted); font-weight:400; font-size:14px;">(Cloud DevOps &amp; Platform Engineering)</span></div>
+          <div class="log-meta">KYNDRYL SOLUTIONS PRIVATE LIMITED — HYDERABAD, INDIA · AUG 2023 – PRESENT</div>
+          <ul class="log-list">
+            <li><b>Infrastructure Automation:</b> Engineered and deployed Go-based monitoring agents across 100+ Windows and Linux production nodes for enterprise-wide observability.</li>
+            <li><b>Legacy Modernization:</b> Refactored legacy C-based monitoring utilities into optimized Go binaries, cutting maintenance overhead ~90% across 100+ servers.</li>
+            <li><b>Data Pipeline Engineering:</b> Engineered Python ETL pipelines processing 1-5 GB/day of telemetry from Azure Database for PostgreSQL.</li>
+            <li><b>Observability &amp; AIOps Foundations:</b> Designed 10+ Elasticsearch index templates; delivered 5+ multi-tenant Kibana dashboards, laying groundwork for AI-assisted anomaly detection.</li>
+            <li><b>Containerization &amp; Kubernetes Migration:</b> Led Docker containerization and migration of 15+ Java microservices to Kubernetes (EKS/ECS), performing design reviews and cutting deployment time 50%+.</li>
+            <li><b>Reliability &amp; Incident Response:</b> Resolved 10+ incidents/month via AWS CloudWatch and ELK alerting, sustaining 99.7% uptime and cutting MTTR 50%+.</li>
+            <li><b>Business Continuity &amp; Testing:</b> Supported BC/DR processes and conducted system/acceptance testing prior to deployments.</li>
+            <li><b>Serverless &amp; Automation:</b> Automated workflows and provisioning using AWS Lambda, CloudFormation, and Terraform.</li>
+            <li><b>Cloud Infrastructure Migration:</b> Led migration cutovers for 180-200 enterprise client accounts over 4 months, 100% data validation, zero disruption.</li>
+            <li><b>Team Collaboration:</b> Onboarded and trained new team members on monitoring tools and deployment workflows.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <span class="section-num mono">04</span>
+        <h2>Projects</h2>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Server Resource Management (SRM) Platform — Enterprise Infrastructure Scale</div>
+        <ul>
+          <li>Led development of concurrent Go infrastructure components across 6+ global regions, ingesting CPU, memory, and disk metrics from 100+ production nodes.</li>
+          <li>Engineered Python pipelines to transform and load telemetry into unified Elasticsearch clusters.</li>
+          <li>Delivered cross-platform Kibana dashboards for real-time trend analytics, adopted by multiple operations teams.</li>
+          <li>Containerized 30+ Java backend services and orchestrated Kubernetes cutovers.</li>
+          <li>Operated within team-defined SLOs and error budgets to track reliability targets.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Automated AWS Infrastructure &amp; High-Availability Web Engine (AWS, ELB, Bash)</div>
+        <ul>
+          <li>Automated provisioning of resilient AWS infrastructure using IaC — custom VPCs, subnets, route tables — cutting provisioning time 50%+.</li>
+          <li>Configured Elastic Load Balancers with Auto Scaling Groups to absorb traffic spikes with zero downtime.</li>
+          <li>Automated Apache HTTP server deployment via Bash-based EC2 User Data scripts.</li>
+          <li>Hardened cloud security posture with granular Security Groups across multiple tiers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="section-head">
+        <span class="section-num mono">05</span>
+        <h2>Education &amp; Certifications</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="edu-title">Bachelor of Technology — Electronics &amp; Communication Engineering</div>
+          <div class="edu-sub">Aditya College of Engineering and Technology, Surampalem — CGPA 7.7/10 · Graduated 2023</div>
+          <div style="margin-top:22px;">
+            <div class="edu-title" style="margin-bottom:8px;">Languages</div>
+            <div class="lang-row">
+              <span class="chip">English</span>
+              <span class="chip">Hindi</span>
+              <span class="chip">Telugu</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cert-grid">
+            <span class="cert-badge">Azure AI Engineer Associate (AI-102)</span>
+            <span class="cert-badge">Red Hat Certified System Administrator</span>
+            <span class="cert-badge">AWS Cloud Foundations</span>
+            <span class="cert-badge">Cisco Intro to Networks &amp; DevNet Associate</span>
+            <span class="cert-badge">Architecting with Google Compute Engine</span>
+            <span class="cert-badge">Oracle Certified Foundations Associate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>
+      <a href="mailto:trilokanadhburra357@gmail.com" style="text-decoration:none; color:inherit;">trilokanadhburra357@gmail.com</a>
+      — Hyderabad, India
+      —
+      <a href="https://www.linkedin.com/in/trilokanadh-burra-00a548214/" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:var(--teal);">LinkedIn</a>
+      ·
+      <a href="https://github.com/trilok-nath357" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:var(--teal);">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
